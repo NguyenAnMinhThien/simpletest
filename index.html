@@ -57,7 +57,7 @@
         <button id="balance" type="button">Balance</button>
       </div>
       <div>
-        <input id="subtractOshi" placeholder="subtract.." value="2" />
+        <input id="subtractOshi" placeholder="subtract.." value="1" />
         <input
           id="loopBetweenPlayer"
           placeholder="loop between players.."
@@ -101,7 +101,6 @@
         class="video-js"
         controls
         autoplay
-        crossorigin="anonymous"
       ></video>
       <div class="vjs-playlist">
         <!--
@@ -181,7 +180,6 @@
         class="video-js"
         controls
         autoplay
-        crossorigin="anonymous"
       ></video>
       <div class="vjs-playlist">
         <!--
@@ -744,7 +742,12 @@
           fullname: name,
           description: "this is an adventure, so feel free to try !",
           // duration: parseInt(name.split("_EP").at(-1).split('_')[0]), // will appear the convert number in min on result 1:42 for ep 102 !
-          sources: [{ src: url, type: "video/mp4" }],
+          sources: [
+            {
+              src: url,
+              type: /\.mp3(?:[?#]|$)/i.test(url) ? "audio/mpeg" : "video/mp4",
+            },
+          ],
           thumbnail: [
             {
               srcset: mythumbnail,
