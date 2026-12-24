@@ -41,6 +41,9 @@
         <input id="max" placeholder="max.." style="width: 100px" />
         <input id="series" placeholder="series.." style="width: 80px" />
         <label>
+          <input id="disable-autosave-checkbox" type="checkbox" /> Disable oshiautosave
+        </label>
+        <label>
           <input id="disable-philo-checkbox" type="checkbox" /> Disable philo
         </label>
 
@@ -1211,6 +1214,16 @@
 
         // generate the PlayNextButton component
         const Button = videojs.getComponent("Button");
+        const notifyExtensionOfPlaylistNavigation = (direction) => {
+          window.postMessage(
+            {
+              source: "web-page",
+              action: "PLAYLIST_NAVIGATION",
+              payload: { direction: direction },
+            },
+            "*",
+          );
+        };
 
         class PlayNextButton extends Button {
           constructor(player, options) {
@@ -1220,6 +1233,7 @@
           }
 
           handleClick(event) {
+            notifyExtensionOfPlaylistNavigation("next");
             player.playlist.next();
           }
         }
@@ -1231,6 +1245,7 @@
           }
 
           handleClick(event) {
+            notifyExtensionOfPlaylistNavigation("previous");
             player.playlist.previous();
           }
         }
@@ -1307,6 +1322,7 @@
                   // if (options.enableMute) {
                   //   player.muted(!player.muted());
                   // }
+                  notifyExtensionOfPlaylistNavigation("next");
                   player.playlist.next();
                 },
               },
@@ -1316,6 +1332,7 @@
                   return event.shiftKey && event.which === 80;
                 },
                 handler: function (player, options, event) {
+                  notifyExtensionOfPlaylistNavigation("previous");
                   player.playlist.previous();
                 },
               },
@@ -1404,7 +1421,7 @@
                 window.postMessage(
                   {
                     source: "web-page", // A label to identify the sender
-                    action: "SEND_USER_DATA",
+                    action: "FULL_SCREEN_ACTIVE",
                     payload: { username: "JohnDoe", status: "active" },
                   },
                   "*",
@@ -2203,7 +2220,8 @@
           !backgroundMinWatchedCheck.checked;
       });
       keywordbox.value = screen.width < 1000 ? "[a-zA-Z]+\\d{1,2}" : ""; //if this is phone, then assign a specific value
-
+      
+      // this function will disappear the philo content note in quill
       if (disablePhiloCheckbox) {
         disablePhiloCheckbox.addEventListener(
           "change",
