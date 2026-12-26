@@ -1775,6 +1775,7 @@
       }
 
       function startTimestampMonitor() {
+        if (disableAutosaveCheckbox && disableAutosaveCheckbox.checked) return;
         clearTimestampMonitor();
         let highlightStyle = document.getElementById(
           "timestamp-monitor-highlight-style",
@@ -2435,6 +2436,7 @@
       var playbackRateCurrent = 1;
       var playbackRateCurrentLocked = false;
       var playbackRateCurrentLockedUntil = 0;
+      var disableAutosaveCheckbox = document.getElementById('disable-autosave-checkbox');
       var manualVolumeControl = false;
 
       var holdOnDict = { zIndex: [1, 2], display: ["none", ""] };
